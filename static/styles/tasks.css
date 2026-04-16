@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════════════════
+   TASKS.CSS  —  OJT Pixel Tracker
+═══════════════════════════════════════════════════════ */
+
+/* ── Top row ── */
+.tasks-top-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.tasks-summary-strip {
+  display: flex;
+  gap: 0.8rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.tasks-stat {
+  background: var(--panel-bg);
+  border: 0.3rem solid var(--panel-border);
+  outline: 0.2rem solid var(--panel-outline);
+  outline-offset: -0.3rem;
+  padding: 0.8rem 1.2rem;
+  flex: 1;
+  min-width: 9rem;
+}
+
+.tasks-stat .stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.tasks-stat .stat-value {
+  font-size: 1.6rem;
+  color: var(--stat-value-color);
+  text-shadow: var(--stat-value-shadow);
+}
+
+/* View toggle buttons */
+.tasks-view-toggle {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tasks-view-btn {
+  background: var(--panel-bg);
+  color: var(--color-text-muted);
+  border: 0.2rem solid var(--color-border-strong);
+  font-size: 0.8rem;
+  box-shadow: none;
+  min-height: unset;
+  padding: 0.7rem 1rem;
+  outline: none;
+}
+
+.tasks-view-btn.active {
+  background: var(--btn-info-bg);
+  color: var(--btn-info-color);
+  border-color: var(--accent);
+}
+
+
+/* ── Layout ── */
+.tasks-layout {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: 0.8rem;
+  flex: 1;
+  min-height: 0;
+}
+
+
+/* ── Filters sidebar ── */
+.tasks-filters {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.filter-group {
+  margin-bottom: 0.8rem;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06rem;
+}
+
+.filter-mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 0.1rem solid var(--color-border);
+  font-size: 0.8rem;
+}
+.filter-mini-stat:last-child { border-bottom: none; }
+.filter-mini-label { color: var(--color-text-muted); flex: 1; }
+.filter-mini-val   { font-size: 1rem; }
+
+
+/* ── Content panel (shared by list + kanban) ── */
+.tasks-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+
+/* ── Task list ── */
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 0.4rem;
+  border-bottom: 0.1rem solid var(--color-border);
+  transition: background 0.1s;
+}
+.task-item:last-child { border-bottom: none; }
+.task-item:hover { background: var(--table-row-hover); }
+
+.task-item--done .task-name {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+.task-item--inprog { background: rgba(255, 215, 0, 0.03); }
+
+/* Checkbox */
+.task-chk {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0.2rem solid var(--color-text-muted);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  cursor: pointer;
+}
+.task-chk--done {
+  background: var(--color-success);
+  border-color: var(--color-success-border);
+  color: #000;
+}
+
+/* Priority pips */
+.task-pip,
+.tasks-pip {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.task-pip--high, .tasks-pip--high { background: var(--color-danger); }
+.task-pip--med,  .tasks-pip--med  { background: var(--color-warning); }
+.task-pip--low,  .tasks-pip--low  { background: var(--accent); }
+
+.task-body { flex: 1; min-width: 0; }
+
+.task-name {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+
+.task-time-val {
+  font-size: 0.8rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+
+/* ── Kanban overrides ── */
+.kanban-col--inprog {
+  border-color: var(--color-warning-border);
+  background: rgba(255, 215, 0, 0.04);
+}
+.kanban-col--done {
+  border-color: var(--color-success-border);
+  background: rgba(43, 255, 94, 0.03);
+}
+
+.kanban-card--active {
+  border-color: var(--color-warning);
+  outline: 0.1rem solid var(--color-warning-border);
+  outline-offset: -0.2rem;
+}
+.kanban-card--done {
+  opacity: 0.55;
+}
+.kanban-card--done .kanban-card-name {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+
+/* ═══════════════════════════════════════
+   TABLET
+═══════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tasks-layout {
+    grid-template-columns: 15rem 1fr;
+  }
+  .tasks-summary-strip {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ═══════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════ */
+@media (max-width: 767px) {
+  .tasks-top-row {
+    flex-direction: column;
+  }
+  .tasks-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tasks-view-toggle {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .tasks-view-btn { flex: 1; }
+
+  .tasks-layout {
+    grid-template-columns: 1fr;
+  }
+  .tasks-filters { order: 2; }
+  .tasks-content { order: 1; }
+
+  .task-name { font-size: 0.8rem; }
+  .task-meta { font-size: 0.65rem; }
+
+  .kanban-board { grid-template-columns: 1fr; }
+}

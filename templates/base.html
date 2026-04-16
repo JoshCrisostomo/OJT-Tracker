@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+  <title>{% block title %}OJT Tracker{% endblock %}</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+
+  <!-- Base CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/base.css') }}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="bg-layer"></div>
+
+<!-- Mobile sidebar backdrop -->
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Mobile close button -->
+    <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">✕</button>
+
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="5.5" stroke="var(--accent-secondary, #aaccff)" stroke-width="1.2"/>
+          <path d="M7 4V7L9 9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">OJT TRACKER</div>
+        <div class="logo-sub">PIXEL EDITION</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a href="{{ url_for('dashboard') }}"
+         class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}"
+         data-page="dashboard">
+        <span class="nav-pip" style="background: var(--pip-dashboard);"></span>
+        DASHBOARD
+      </a>
+      <a href="{{ url_for('logs') }}"
+         class="nav-item {% if request.endpoint == 'logs' %}active{% endif %}"
+         data-page="logs">
+        <span class="nav-pip" style="background: var(--pip-logs);"></span>
+        TIME LOGS
+      </a>
+      <a href="{{ url_for('tasks') }}"
+         class="nav-item {% if request.endpoint == 'tasks' %}active{% endif %}"
+         data-page="tasks">
+        <span class="nav-pip" style="background: var(--pip-tasks);"></span>
+        TASKS
+      </a>
+      <a href="{{ url_for('reports') }}"
+         class="nav-item {% if request.endpoint == 'reports' %}active{% endif %}"
+         data-page="reports">
+        <span class="nav-pip" style="background: var(--pip-reports);"></span>
+        REPORTS
+      </a>
+      <a href="{{ url_for('settings') }}"
+         class="nav-item {% if request.endpoint == 'settings' %}active{% endif %}"
+         data-page="settings">
+        <span class="nav-pip" style="background: var(--pip-settings);"></span>
+        SETTINGS
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        <img src="{{ url_for('static', filename='assets/profile.svg') }}"
+             alt="Profile" class="avatar-svg"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="user-info">
+        <div class="user-name">JUAN DELA CRUZ</div>
+        <div class="user-role">OJT · LVL 4</div>
+      </div>
+      <div class="hearts" aria-label="Absences remaining">
+        <span class="heart alive"></span>
+        <span class="heart alive"></span>
+        <span class="heart alive"></span>
+        <span class="heart empty"></span>
+        <span class="heart empty"></span>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- ═══════════ MAIN COLUMN ═══════════ -->
+  <div class="main-column">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <!-- Hamburger — mobile only -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <span class="topbar-title">
+          {% block page_title %}DASHBOARD{% endblock %}
+        </span>
+        <span class="topbar-date" id="topbar-date"></span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="score-strip">
+          <span class="score-item">
+            ⏱ <span id="hdr-hours">312</span> HRS
+          </span>
+          <span class="score-divider">|</span>
+          <span class="score-item">
+            DAY <span id="hdr-day">39</span>/<span id="hdr-total">62</span>
+          </span>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night mode">
+          <span id="toggle-icon">☀</span>
+        </button>
+
+        <button class="px-btn px-btn-primary" id="topbar-action">
+          {% block topbar_action %}+ LOG{% endblock %}
+        </button>
+      </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content" id="page-content">
+      {% block content %}
+      <p class="placeholder-hint">LOAD A TEMPLATE INTO THIS SLOT</p>
+      {% endblock %}
+    </main>
+
+
+    <!-- HUD FOOTER -->
+    <footer class="hud-bar">
+      <div class="hud-progress-wrap">
+        <span class="hud-label">OJT COMPLETION</span>
+        <div class="hud-bar-track">
+          <div class="hud-bar-fill" id="hud-fill" style="width: 62%;"></div>
+        </div>
+        <span class="hud-pct" id="hud-pct">62%</span>
+      </div>
+      <div class="hud-status" id="hud-status">188H REMAINING</div>
+    </footer>
+
+  </div>
+  <!-- /main-column -->
+
+</div>
+<!-- /app-shell -->
+
+
+<script>
+/* ── Theme ── */
+const html       = document.documentElement;
+const themeBtn   = document.getElementById('theme-toggle');
+const toggleIcon = document.getElementById('toggle-icon');
+
+function applyTheme(t) {
+  html.setAttribute('data-theme', t);
+  toggleIcon.textContent = t === 'day' ? '☀' : '★';
+  localStorage.setItem('ojt-theme', t);
+}
+applyTheme(localStorage.getItem('ojt-theme') || 'day');
+
+themeBtn.addEventListener('click', () => {
+  applyTheme(html.getAttribute('data-theme') === 'day' ? 'night' : 'day');
+});
+
+
+/* ── Live date ── */
+function updateDate() {
+  const el = document.getElementById('topbar-date');
+  if (!el) return;
+  const now  = new Date();
+  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const mons = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  el.textContent = days[now.getDay()] + ' ' + mons[now.getMonth()] +
+                   ' ' + String(now.getDate()).padStart(2,'0') + ' ' + now.getFullYear();
+}
+updateDate();
+setInterval(updateDate, 60000);
+
+
+/* ── Mobile sidebar with proper interaction ── */
+const sidebar  = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebar-backdrop');
+const hamburger= document.getElementById('hamburger');
+const closeBtn = document.getElementById('sidebar-close');
+
+function openSidebar(e) {
+  if (e) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+  if (!sidebar || !backdrop) return;
+  sidebar.classList.add('open');
+  backdrop.classList.add('visible');
+  document.body.classList.add('sidebar-open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar(e) {
+  if (e) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+  if (!sidebar || !backdrop) return;
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('visible');
+  document.body.classList.remove('sidebar-open');
+  document.body.style.overflow = '';
+}
+
+// Only initialize if we're on mobile
+function initMobileSidebar() {
+  const isMobile = window.innerWidth < 768;
+  
+  if (isMobile) {
+    // Make sure sidebar starts closed
+    closeSidebar();
+    
+    // Remove all existing listeners to prevent duplicates
+    if (hamburger) {
+      const newHamburger = hamburger.cloneNode(true);
+      hamburger.parentNode.replaceChild(newHamburger, hamburger);
+      window.hamburger = newHamburger;
+      newHamburger.addEventListener('click', openSidebar);
+      newHamburger.addEventListener('touchstart', openSidebar);
+    }
+    
+    if (closeBtn) {
+      const newCloseBtn = closeBtn.cloneNode(true);
+      closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
+      window.closeBtn = newCloseBtn;
+      newCloseBtn.addEventListener('click', closeSidebar);
+      newCloseBtn.addEventListener('touchstart', closeSidebar);
+    }
+    
+    if (backdrop) {
+      const newBackdrop = backdrop.cloneNode(true);
+      backdrop.parentNode.replaceChild(newBackdrop, backdrop);
+      window.backdrop = newBackdrop;
+      newBackdrop.addEventListener('click', closeSidebar);
+      newBackdrop.addEventListener('touchstart', closeSidebar);
+    }
+    
+    // Close sidebar when nav items are clicked - but only after navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const newItem = item.cloneNode(true);
+      item.parentNode.replaceChild(newItem, item);
+      newItem.addEventListener('click', (e) => {
+        // Don't close immediately, let navigation happen
+        setTimeout(() => {
+          closeSidebar();
+        }, 200);
+      });
+    });
+  } else {
+    // On desktop, ensure sidebar is always open
+    if (sidebar) sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', initMobileSidebar);
+
+// Re-initialize on resize
+let resizeTimer;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(initMobileSidebar, 250);
+});
+
+// Prevent clicks inside sidebar from closing it
+if (sidebar) {
+  sidebar.addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+}
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

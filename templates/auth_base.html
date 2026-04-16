@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>{% block title %}OJT Tracker{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/auth.css') }}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body class="auth-body">
+
+  <div class="bg-layer"></div>
+
+  <div class="auth-shell">
+
+    <!-- Topbar (minimal) -->
+    <header class="auth-topbar">
+      <div class="auth-topbar-inner">
+        <div class="logo-lockup">
+          <div class="logo-icon-sm">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5.5" stroke="var(--accent-secondary, #aaccff)" stroke-width="1.2"/>
+              <path d="M7 4V7L9 9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="auth-logo-title">OJT TRACKER</div>
+            <div class="auth-logo-sub">PIXEL EDITION</div>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night mode">
+          <span id="toggle-icon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Title Section - Fills whitespace -->
+    <div class="auth-page-header">
+      <div class="auth-page-header-inner">
+        <h1 class="auth-page-title">{% block page_title %}Welcome{% endblock %}</h1>
+        <p class="auth-page-subtitle">{% block page_subtitle %}{% endblock %}</p>
+      </div>
+    </div>
+
+    <!-- Auth Content -->
+    <main class="auth-main">
+      <div class="auth-card-wrap">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <!-- Footer HUD -->
+    <footer class="auth-footer">
+      <span class="auth-footer-text">OJT TRACKER v1.0 · PIXEL EDITION</span>
+      <span class="auth-footer-sep">|</span>
+      <span class="auth-footer-text">© 2025 ALL RIGHTS RESERVED</span>
+    </footer> 
+
+  </div>
+
+  <script>
+    const html       = document.documentElement;
+    const themeBtn   = document.getElementById('theme-toggle');
+    const toggleIcon = document.getElementById('toggle-icon');
+
+    function applyTheme(t) {
+      html.setAttribute('data-theme', t);
+      toggleIcon.textContent = t === 'day' ? '☀' : '★';
+      localStorage.setItem('ojt-theme', t);
+    }
+    applyTheme(localStorage.getItem('ojt-theme') || 'day');
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'day' ? 'night' : 'day');
+    });
+  </script>
+
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

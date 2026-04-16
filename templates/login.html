@@ -1,0 +1,101 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Login · OJT Tracker{% endblock %}
+
+{% block content %}
+
+<!-- Hero title above the login box -->
+<div class="auth-hero">
+  <div class="auth-hero-icon">
+    <svg width="28" height="28" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="7" r="5.5" stroke="var(--accent-secondary, #aaccff)" stroke-width="1.2"/>
+      <path d="M7 4V7L9 9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="auth-hero-title">OJT TRACKER</div>
+  <div class="auth-hero-sub">PIXEL EDITION · TRACK YOUR INTERNSHIP JOURNEY</div>
+</div>
+
+<div class="auth-panel px-panel">
+
+  <div class="auth-panel-header">
+    <div class="auth-panel-title">PLAYER LOGIN</div>
+    <div class="auth-panel-sub">ENTER YOUR CREDENTIALS TO CONTINUE YOUR OJT JOURNEY</div>
+  </div>
+
+  <form method="POST" action="#" novalidate>
+    <div class="form-row">
+      <label class="form-label" for="email">EMAIL ADDRESS</label>
+      <input
+        class="px-input"
+        type="email"
+        id="email"
+        name="email"
+        placeholder="trainee@school.edu"
+        autocomplete="email"
+      >
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="password">PASSWORD</label>
+      <div class="input-wrap">
+        <input
+          class="px-input"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••••••"
+          autocomplete="current-password"
+        >
+        <button type="button" class="pw-toggle-btn" onclick="togglePw('password')" aria-label="Show/hide password">
+          <span id="pw-eye">👁</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-extras">
+      <label class="remember-label">
+        <div class="px-toggle" id="remember-toggle" onclick="toggleRemember()"></div>
+        <input type="checkbox" name="remember" id="remember-check" style="display:none">
+        <span>REMEMBER ME</span>
+      </label>
+      <a href="#" class="px-link">FORGOT PASSWORD?</a>
+    </div>
+
+    <button type="submit" class="px-btn px-btn-primary auth-submit-btn">▶ LOGIN</button>
+
+  </form>
+
+  <div class="auth-divider"></div>
+
+  <div class="auth-switch">
+    NEW TRAINEE?
+    <a href="{{ url_for('register') }}" class="px-link">CREATE ACCOUNT</a>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function toggleRemember() {
+    const toggle = document.getElementById('remember-toggle');
+    const check  = document.getElementById('remember-check');
+    toggle.classList.toggle('on');
+    check.checked = toggle.classList.contains('on');
+  }
+
+  function togglePw(fieldId) {
+    const field = document.getElementById(fieldId);
+    const eye   = document.getElementById('pw-eye');
+    if (field.type === 'password') {
+      field.type = 'text';
+      eye.textContent = '🙈';
+    } else {
+      field.type = 'password';
+      eye.textContent = '👁';
+    }
+  }
+</script>
+{% endblock %}

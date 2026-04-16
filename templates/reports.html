@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Reports — OJT Tracker{% endblock %}
+{% block page_title %}REPORTS{% endblock %}
+{% block topbar_action %}EXPORT PDF{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/reports.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+{# ── REPORT LAYOUT: TYPE SELECTOR + MAIN ── #}
+<div class="reports-layout">
+
+  {# Left: Report type + period #}
+  <div class="reports-sidebar">
+
+    <div class="px-panel">
+      <div class="px-panel-title">REPORT TYPE</div>
+      <div class="report-type-list">
+        <div class="report-type-item active" data-report="dtr" onclick="setReport('dtr')">
+          <span class="nav-pip" style="background:var(--pip-dashboard);"></span>
+          DTR SHEET
+        </div>
+        <div class="report-type-item" data-report="monthly" onclick="setReport('monthly')">
+          <span class="nav-pip" style="background:var(--pip-logs);"></span>
+          MONTHLY
+        </div>
+        <div class="report-type-item" data-report="attendance" onclick="setReport('attendance')">
+          <span class="nav-pip" style="background:var(--pip-tasks);"></span>
+          ATTENDANCE
+        </div>
+        <div class="report-type-item" data-report="summary" onclick="setReport('summary')">
+          <span class="nav-pip" style="background:var(--pip-settings);"></span>
+          SUMMARY
+        </div>
+      </div>
+    </div>
+
+    <div class="px-panel">
+      <div class="px-panel-title">PERIOD</div>
+      <div class="filter-group">
+        <label class="filter-label">MONTH</label>
+        <select class="px-select">
+          <option>APRIL</option>
+          <option>MARCH</option>
+          <option>FEBRUARY</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">YEAR</label>
+        <select class="px-select">
+          <option>2026</option>
+          <option>2025</option>
+        </select>
+      </div>
+      <button class="px-btn px-btn-info w-full mt-8">GENERATE</button>
+    </div>
+
+    <div class="px-panel">
+      <div class="px-panel-title">EXPORT</div>
+      <button class="px-btn px-btn-success w-full mb-6">DOWNLOAD PDF</button>
+      <button class="px-btn px-btn-warning w-full">DOWNLOAD CSV</button>
+    </div>
+
+  </div>
+
+
+  {# Right: Report content #}
+  <div class="reports-main">
+
+    {# ── SUMMARY STAT CARDS ── #}
+    <div class="reports-stat-row">
+      <div class="report-stat-card">
+        <div class="stat-label">TOTAL HRS</div>
+        <div class="stat-value">312h</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="stat-label">DAYS PRESENT</div>
+        <div class="stat-value text-success">39</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="stat-label">ABSENCES</div>
+        <div class="stat-value text-danger">2</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="stat-label">AVG HRS/DAY</div>
+        <div class="stat-value">8.0h</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="stat-label">ATTENDANCE</div>
+        <div class="stat-value text-success">95%</div>
+      </div>
+    </div>
+
+
+    {# ── CHARTS ROW ── #}
+    <div class="reports-charts-row">
+
+      <div class="px-panel">
+        <div class="px-panel-title">HOURS PER WEEK</div>
+        <div class="report-bar-chart">
+          <div class="report-bar-group">
+            <div class="report-bar-wrap">
+              <div class="report-bar report-bar--hi" style="height:90%;"></div>
+            </div>
+            <div class="report-bar-label">WEEK 1</div>
+            <div class="report-bar-val">38h</div>
+          </div>
+          <div class="report-bar-group">
+            <div class="report-bar-wrap">
+              <div class="report-bar" style="height:75%;"></div>
+            </div>
+            <div class="report-bar-label">WEEK 2</div>
+            <div class="report-bar-val">32h</div>
+          </div>
+          <div class="report-bar-group">
+            <div class="report-bar-wrap">
+              <div class="report-bar report-bar--lo" style="height:40%;"></div>
+            </div>
+            <div class="report-bar-label">WEEK 3</div>
+            <div class="report-bar-val">18h</div>
+          </div>
+          <div class="report-bar-group">
+            <div class="report-bar-wrap">
+              <div class="report-bar" style="height:70%;"></div>
+            </div>
+            <div class="report-bar-label">WEEK 4</div>
+            <div class="report-bar-val">30h</div>
+          </div>
+          <div class="report-bar-group">
+            <div class="report-bar-wrap">
+              <div class="report-bar" style="height:55%;"></div>
+            </div>
+            <div class="report-bar-label">WEEK 5</div>
+            <div class="report-bar-val">13.9h</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-panel report-attendance-card">
+        <div class="px-panel-title">ATTENDANCE RATE</div>
+        <div class="attendance-big">95%</div>
+        <div class="attendance-sub">39 PRESENT / 41 DAYS</div>
+        <div class="px-divider"></div>
+        <div class="px-progress-wrap">
+          <div class="px-progress-label">
+            <span>OJT HOURS</span>
+            <span>312 / 500</span>
+          </div>
+          <div class="px-progress-bg">
+            <div class="px-progress-fill" style="width:62%;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    {# ── DTR PREVIEW TABLE ── #}
+    <div class="px-panel">
+      <div class="px-panel-title">
+        DTR PREVIEW
+        <span class="badge badge-info">APRIL 2026</span>
+        <span class="report-print-note">PRINT-READY FORMAT</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="px-table dtr-table">
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>DAY</th>
+              <th>TIME IN</th>
+              <th>TIME OUT</th>
+              <th>BREAK</th>
+              <th>TOTAL HRS</th>
+              <th>REMARKS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>APR 14</td><td>TUE</td>
+              <td>7:00 AM</td><td>—</td><td>1h 15m</td>
+              <td class="text-warning">6h 24m</td>
+              <td><span class="badge badge-warn">ONGOING</span></td>
+            </tr>
+            <tr>
+              <td>APR 13</td><td>MON</td>
+              <td>7:02 AM</td><td>4:00 PM</td><td>1h</td>
+              <td class="text-success">7h 58m</td>
+              <td><span class="badge badge-ok">COMPLETE</span></td>
+            </tr>
+            <tr>
+              <td>APR 11</td><td>SAT</td>
+              <td>8:00 AM</td><td>11:30 AM</td><td>—</td>
+              <td class="text-warning">3h 30m</td>
+              <td><span class="badge badge-warn">SHORT</span></td>
+            </tr>
+            <tr>
+              <td>APR 10</td><td>FRI</td>
+              <td>7:00 AM</td><td>4:00 PM</td><td>1h</td>
+              <td class="text-success">8h 00m</td>
+              <td><span class="badge badge-ok">COMPLETE</span></td>
+            </tr>
+            <tr>
+              <td>APR 09</td><td>THU</td>
+              <td>7:05 AM</td><td>4:00 PM</td><td>1h</td>
+              <td class="text-success">7h 55m</td>
+              <td><span class="badge badge-ok">COMPLETE</span></td>
+            </tr>
+            <tr class="dtr-row--absent">
+              <td>APR 08</td><td>WED</td>
+              <td class="text-danger">ABSENT</td><td>—</td><td>—</td>
+              <td class="text-danger">0h</td>
+              <td><span class="badge badge-danger">ABSENT</span></td>
+            </tr>
+            <tr>
+              <td>APR 07</td><td>TUE</td>
+              <td>7:00 AM</td><td>4:00 PM</td><td>1h</td>
+              <td class="text-success">8h 00m</td>
+              <td><span class="badge badge-ok">COMPLETE</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="dtr-total-row">
+              <td colspan="5" style="text-align:right; color: var(--color-text-muted);">
+                TOTAL (THIS MONTH)
+              </td>
+              <td class="text-value">64h</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  {# /reports-main #}
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+updateHUD({ hours: 312, day: 39, total: 62, pct: 62, remaining: 188 });
+
+function setReport(type) {
+  document.querySelectorAll('.report-type-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.report === type);
+  });
+}
+</script>
+{% endblock %}

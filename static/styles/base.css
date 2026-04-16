@@ -1,0 +1,1336 @@
+/* ═══════════════════════════════════════════════════════
+   BASE.CSS  —  OJT Pixel Tracker
+   Responsive: Desktop (≥1024px) · Tablet (768–1023px) · Mobile (<768px)
+   -------------------------------------------------------
+    1.  Font import
+    2.  Responsive root font scale
+    3.  CSS Custom Properties — day theme
+    4.  CSS Custom Properties — night theme
+    5.  Reset & base
+    6.  Background layer
+    7.  App shell layout
+    8.  Sidebar (+ mobile drawer)
+    9.  Mobile hamburger & close btn
+   10.  Sidebar backdrop
+   11.  Topbar
+   12.  Page content slot
+   13.  HUD footer bar
+   14.  Pixel panels
+   15.  Buttons
+   16.  Badges
+   17.  Progress bars
+   18.  Tables
+   19.  Form inputs
+   20.  Stat boxes
+   21.  Log rows
+   22.  Pixel toggle switch
+   23.  Clock
+   24.  Kanban
+   25.  Utility classes
+   26.  Responsive overrides — tablet
+   27.  Responsive overrides — mobile
+═══════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   1. FONT
+───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+
+/* ─────────────────────────────────────────
+   2. RESPONSIVE ROOT FONT SCALE
+   1rem = base px, all sizing uses rem.
+   Breakpoints match the responsive section.
+───────────────────────────────────────── */
+html {
+  font-size: 62.5%;        /* 1rem = 10px  (desktop default) */
+}
+@media (min-width: 1920px) {
+  html { font-size: 75%; } /* 1rem = 12px  (4K / large screens) */
+}
+@media (max-width: 1366px) {
+  html { font-size: 56.25%; } /* 1rem = 9px */
+}
+@media (max-width: 1024px) {
+  html { font-size: 50%; }    /* 1rem = 8px  (tablet) */
+}
+@media (max-width: 767px) {
+  html { font-size: 56.25%; } /* 1rem = 9px  (mobile — slightly larger for touch) */
+}
+
+
+/* ─────────────────────────────────────────
+   3. CSS VARIABLES — DAY
+───────────────────────────────────────── */
+html[data-theme="day"] {
+
+  --bg-image            : url('../assets/bg_day.jpeg');
+  --bg-overlay          : rgba(0, 0, 0, 0.42);
+
+  --panel-bg            : rgba(0, 10, 30, 0.80);
+  --panel-border        : #000000;
+  --panel-outline       : #4aaeff;
+
+  --sidebar-bg          : rgba(0, 5, 20, 0.92);
+  --sidebar-border      : rgba(74, 174, 255, 0.35);
+  --sidebar-width       : 20rem;
+
+  --topbar-bg           : rgba(0, 0, 0, 0.62);
+  --topbar-border       : #000000;
+
+  --hud-bg              : rgba(0, 0, 0, 0.84);
+  --hud-border          : #000000;
+
+  --color-text-primary  : #ffffff;
+  --color-text-secondary: #aaccff;
+  --color-text-muted    : #7799bb;
+  --color-text-on-panel : #e0eeff;
+
+  --accent              : #4aaeff;
+  --accent-secondary    : #aaccff;
+  --color-text-on-accent: #ffffff;
+
+  --color-success       : #2bff5e;
+  --color-success-bg    : rgba(0, 80, 0, 0.45);
+  --color-success-border: #2bff5e;
+
+  --color-warning       : #ffd700;
+  --color-warning-bg    : rgba(80, 60, 0, 0.45);
+  --color-warning-border: #c88a00;
+
+  --color-danger        : #ff5555;
+  --color-danger-bg     : rgba(80, 0, 0, 0.45);
+  --color-danger-border : #ff4444;
+
+  --color-info          : #4aaeff;
+  --color-info-bg       : rgba(0, 40, 100, 0.45);
+  --color-info-border   : #4aaeff;
+
+  --progress-fill: repeating-linear-gradient(
+    90deg, #2bff5e 0px, #2bff5e 5px, #1dcc4a 5px, #1dcc4a 7px
+  );
+  --progress-accent-fill: repeating-linear-gradient(
+    90deg, #4aaeff 0px, #4aaeff 5px, #2277cc 5px, #2277cc 7px
+  );
+
+  --pip-dashboard       : #4aaeff;
+  --pip-logs            : #2bff5e;
+  --pip-tasks           : #ffd700;
+  --pip-reports         : #ff5555;
+  --pip-settings        : #888888;
+
+  --color-border        : rgba(74, 174, 255, 0.25);
+  --color-border-strong : rgba(74, 174, 255, 0.55);
+
+  --stat-value-color    : #ffd700;
+  --stat-value-shadow   : 0.1rem 0.1rem #b8860b;
+
+  --heart-alive         : #e83030;
+
+  --avatar-bg           : #cc2222;
+  --avatar-color        : #ffffff;
+
+  --score-color         : #ffd700;
+
+  --clock-color         : #ffffff;
+  --clock-shadow        : 0.2rem 0.2rem #000, 0.3rem 0.3rem #4aaeff;
+
+  --btn-primary-bg      : #cc2222;
+  --btn-primary-color   : #ffffff;
+  --btn-success-bg      : #1a6e0f;
+  --btn-success-color   : #ffffff;
+  --btn-warning-bg      : #a07000;
+  --btn-warning-color   : #ffffff;
+  --btn-info-bg         : #0f4080;
+  --btn-info-color      : #ffffff;
+  --btn-export-bg       : #1a6e0f;
+  --btn-export-color    : #ffffff;
+
+  --table-head-color    : #4aaeff;
+  --table-head-border   : #4aaeff;
+  --table-row-hover     : rgba(0, 80, 160, 0.25);
+  --table-border        : rgba(255, 255, 255, 0.08);
+
+  --input-bg            : #000000;
+  --input-border        : #4aaeff;
+  --input-color         : #ffffff;
+
+  --kanban-col-bg       : rgba(0, 0, 0, 0.40);
+  --kanban-col-border   : #333333;
+  --kanban-card-bg      : rgba(0, 0, 60, 0.70);
+  --kanban-card-border  : #4aaeff;
+
+  --toggle-off-bg       : #111111;
+  --toggle-off-border   : #555555;
+  --toggle-on-bg        : #2bff5e;
+  --toggle-on-border    : #2bff5e;
+}
+
+
+/* ─────────────────────────────────────────
+   4. CSS VARIABLES — NIGHT
+───────────────────────────────────────── */
+html[data-theme="night"] {
+
+  --bg-image            : url('../assets/bg_night.jpg');
+  --bg-overlay          : rgba(0, 0, 20, 0.55);
+
+  --panel-bg            : rgba(0, 0, 40, 0.88);
+  --panel-border        : #000000;
+  --panel-outline       : #7799ff;
+
+  --sidebar-bg          : rgba(0, 0, 30, 0.95);
+  --sidebar-border      : rgba(119, 153, 255, 0.30);
+  --sidebar-width       : 20rem;
+
+  --topbar-bg           : rgba(0, 0, 30, 0.88);
+  --topbar-border       : #000000;
+
+  --hud-bg              : rgba(0, 0, 30, 0.95);
+  --hud-border          : #000000;
+
+  --color-text-primary  : #cce4ff;
+  --color-text-secondary: #8899cc;
+  --color-text-muted    : #556688;
+  --color-text-on-panel : #aabbdd;
+
+  --accent              : #7799ff;
+  --accent-secondary    : #aabbff;
+  --color-text-on-accent: #cce4ff;
+
+  --color-success       : #4ffca0;
+  --color-success-bg    : rgba(0, 60, 40, 0.50);
+  --color-success-border: #4ffca0;
+
+  --color-warning       : #ffe566;
+  --color-warning-bg    : rgba(60, 50, 0, 0.50);
+  --color-warning-border: #ccb800;
+
+  --color-danger        : #ff7777;
+  --color-danger-bg     : rgba(80, 10, 10, 0.50);
+  --color-danger-border : #ff5555;
+
+  --color-info          : #7799ff;
+  --color-info-bg       : rgba(20, 20, 100, 0.50);
+  --color-info-border   : #7799ff;
+
+  --progress-fill: repeating-linear-gradient(
+    90deg, #7799ff 0px, #7799ff 5px, #4455cc 5px, #4455cc 7px
+  );
+  --progress-accent-fill: repeating-linear-gradient(
+    90deg, #4ffca0 0px, #4ffca0 5px, #1dcc6a 5px, #1dcc6a 7px
+  );
+
+  --pip-dashboard       : #7799ff;
+  --pip-logs            : #4ffca0;
+  --pip-tasks           : #ffe566;
+  --pip-reports         : #ff7777;
+  --pip-settings        : #666688;
+
+  --color-border        : rgba(119, 153, 255, 0.20);
+  --color-border-strong : rgba(119, 153, 255, 0.50);
+
+  --stat-value-color    : #aabbff;
+  --stat-value-shadow   : 0.1rem 0.1rem #334488;
+
+  --heart-alive         : #4466ff;
+
+  --avatar-bg           : #223388;
+  --avatar-color        : #aabbff;
+
+  --score-color         : #aabbff;
+
+  --clock-color         : #aaddff;
+  --clock-shadow        : 0.2rem 0.2rem #000, 0.3rem 0.3rem #7799ff;
+
+  --btn-primary-bg      : #3322aa;
+  --btn-primary-color   : #cce4ff;
+  --btn-success-bg      : #0f4a2a;
+  --btn-success-color   : #4ffca0;
+  --btn-warning-bg      : #665500;
+  --btn-warning-color   : #ffe566;
+  --btn-info-bg         : #1a1a88;
+  --btn-info-color      : #aabbff;
+  --btn-export-bg       : #0f4a2a;
+  --btn-export-color    : #4ffca0;
+
+  --table-head-color    : #7799ff;
+  --table-head-border   : #7799ff;
+  --table-row-hover     : rgba(20, 20, 100, 0.35);
+  --table-border        : rgba(119, 153, 255, 0.10);
+
+  --input-bg            : #000010;
+  --input-border        : #7799ff;
+  --input-color         : #cce4ff;
+
+  --kanban-col-bg       : rgba(0, 0, 30, 0.50);
+  --kanban-col-border   : #223366;
+  --kanban-card-bg      : rgba(0, 0, 80, 0.65);
+  --kanban-card-border  : #7799ff;
+
+  --toggle-off-bg       : #0a0a1a;
+  --toggle-off-border   : #334466;
+  --toggle-on-bg        : #4ffca0;
+  --toggle-on-border    : #4ffca0;
+}
+
+
+/* ─────────────────────────────────────────
+   5. RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: #000;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  /* Smooth scrolling within panels */
+  -webkit-overflow-scrolling: touch;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: 'Press Start 2P', monospace; cursor: pointer; }
+
+/* Tap target minimum for mobile */
+button, a, .nav-item {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+::-webkit-scrollbar { width: 0.6rem; height: 0.6rem; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.4); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+
+
+/* ─────────────────────────────────────────
+   6. BACKGROUND LAYER
+───────────────────────────────────────── */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+}
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-overlay);
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────
+   7. APP SHELL LAYOUT
+───────────────────────────────────────── */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+
+/* ─────────────────────────────────────────
+   8. SIDEBAR
+   Mobile-first: drawer by default,
+   permanent panel on desktop (≥768px).
+───────────────────────────────────────── */
+.sidebar {
+  /* Always a fixed drawer by default (mobile-first) */
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 28rem;
+  max-width: 85vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-bg);
+  border-right: 0.3rem solid #000;
+  outline: 0.1rem solid var(--sidebar-border);
+  outline-offset: -0.3rem;
+  overflow: hidden;
+  transform: translateX(-110%);
+  transition: transform 0.25s ease;
+  z-index: 200;
+  box-shadow: 0.4rem 0 2rem rgba(0, 0, 0, 0.6);
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Logo */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.2rem 1.2rem;
+  border-bottom: 0.2rem solid var(--color-border);
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.6rem;
+  background: rgba(0,0,0,0.6);
+  border: 0.2rem solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-title {
+  font-size: 1.1rem;
+  color: var(--color-warning);
+  text-shadow: 0.1rem 0.1rem var(--color-warning-border);
+  letter-spacing: 0.05rem;
+}
+.logo-sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.3rem;
+}
+
+/* Nav */
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow-y: auto;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0.9rem;
+  background: rgba(0,0,0,0.45);
+  border: 0.2rem solid #333;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  letter-spacing: 0.04rem;
+}
+.nav-item:hover {
+  border-color: var(--accent);
+  color: var(--color-text-primary);
+  background: rgba(0,0,0,0.65);
+}
+.nav-item.active {
+  background: rgba(0, 60, 140, 0.55);
+  border-color: var(--accent);
+  color: var(--color-text-primary);
+}
+html[data-theme="night"] .nav-item.active {
+  background: rgba(20, 20, 80, 0.65);
+}
+.nav-pip {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* User block */
+.sidebar-user {
+  padding: 1rem 1rem 1.2rem;
+  border-top: 0.2rem solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.user-avatar {
+  width: 3rem;
+  height: 3rem;
+  border: 0.2rem solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--avatar-bg);
+}
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name {
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-role {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+/* Hearts */
+.hearts { display: flex; gap: 0.3rem; margin-top: 0.4rem; width: 100%; }
+.heart {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+  clip-path: polygon(50% 100%, 0% 35%, 15% 0%, 50% 20%, 85% 0%, 100% 35%);
+}
+.heart.alive { background: var(--heart-alive); }
+.heart.empty { background: #333333; }
+
+
+/* ─────────────────────────────────────────
+   9. HAMBURGER & SIDEBAR CLOSE BUTTON
+───────────────────────────────────────── */
+
+/* Hamburger — visible by default (mobile-first),
+   hidden on desktop via min-width query below */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: 3.6rem;
+  height: 3.2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 0.2rem solid var(--color-border-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.hamburger span {
+  display: block;
+  width: 1.8rem;
+  height: 0.2rem;
+  background: var(--color-warning);
+}
+
+/* Close button — visible by default (mobile-first),
+   hidden on desktop via min-width query below */
+.sidebar-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 0.2rem solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 10;
+  line-height: 1;
+}
+
+
+/* ─────────────────────────────────────────
+   10. SIDEBAR BACKDROP
+   Active by default (mobile-first),
+   not needed on desktop.
+───────────────────────────────────────── */
+.sidebar-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 199;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.sidebar-backdrop.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+
+/* ─────────────────────────────────────────
+   11. TOPBAR
+───────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.4rem;
+  background: var(--topbar-bg);
+  border-bottom: 0.3rem solid var(--topbar-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topbar-title {
+  font-size: 1.3rem;
+  color: var(--color-warning);
+  text-shadow: 0.1rem 0.1rem var(--color-warning-border);
+  letter-spacing: 0.08rem;
+}
+.topbar-date {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Score strip */
+.score-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1rem;
+  color: var(--score-color);
+}
+.score-divider { color: var(--color-text-muted); }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 3.2rem;
+  height: 2.8rem;
+  background: rgba(0,0,0,0.5);
+  border: 0.2rem solid var(--color-border-strong);
+  color: var(--color-warning);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0.2rem 0.2rem #000;
+  padding: 0;
+  transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--color-warning); }
+
+
+/* ─────────────────────────────────────────
+   12. PAGE CONTENT SLOT
+───────────────────────────────────────── */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+.placeholder-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  border: 0.2rem dashed var(--color-border);
+  padding: 3rem;
+  text-align: center;
+}
+
+
+/* ─────────────────────────────────────────
+   13. HUD FOOTER BAR
+───────────────────────────────────────── */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--hud-bg);
+  border-top: 0.3rem solid var(--hud-border);
+  flex-shrink: 0;
+}
+.hud-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 0;
+}
+.hud-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.hud-bar-track {
+  flex: 1;
+  height: 1rem;
+  background: #111;
+  border: 0.2rem solid #000;
+  overflow: hidden;
+  min-width: 0;
+}
+.hud-bar-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  transition: width 0.4s ease;
+}
+.hud-pct {
+  font-size: 0.9rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hud-status {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+
+/* ─────────────────────────────────────────
+   14. PIXEL PANELS
+───────────────────────────────────────── */
+.px-panel {
+  background: var(--panel-bg);
+  border: 0.3rem solid var(--panel-border);
+  outline: 0.2rem solid var(--panel-outline);
+  outline-offset: -0.3rem;
+  padding: 1rem 1.2rem;
+  position: relative;
+}
+.px-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0.3rem;
+  border: 0.1rem solid rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.px-panel-title {
+  font-size: 1.1rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.2rem solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+
+/* ─────────────────────────────────────────
+   15. BUTTONS
+───────────────────────────────────────── */
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.2rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  border: none;
+  outline: 0.3rem solid #000;
+  outline-offset: -0.3rem;
+  cursor: pointer;
+  box-shadow: 0.2rem 0.2rem #000;
+  transition: transform 0.08s, box-shadow 0.08s;
+  white-space: nowrap;
+  color: #ffffff;
+  /* Minimum touch target */
+  min-height: 3.6rem;
+}
+.px-btn:active {
+  transform: translate(0.2rem, 0.2rem);
+  box-shadow: none;
+}
+.px-btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-color); }
+.px-btn-success { background: var(--btn-success-bg); color: var(--btn-success-color); }
+.px-btn-warning { background: var(--btn-warning-bg); color: var(--btn-warning-color); }
+.px-btn-info    { background: var(--btn-info-bg);    color: var(--btn-info-color);    }
+.px-btn-export  { background: var(--btn-export-bg);  color: var(--btn-export-color);  }
+.px-btn-danger  { background: #660000;               color: var(--color-danger);      }
+.px-btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 0.2rem solid var(--color-border-strong);
+  box-shadow: none;
+}
+.px-btn-ghost:hover { background: rgba(255,255,255,0.05); }
+
+
+/* ─────────────────────────────────────────
+   16. BADGES
+───────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-family: 'Press Start 2P', monospace;
+  border: 0.2rem solid;
+  white-space: nowrap;
+}
+.badge-ok     { color: var(--color-success); border-color: var(--color-success-border); background: var(--color-success-bg); }
+.badge-warn   { color: var(--color-warning); border-color: var(--color-warning-border); background: var(--color-warning-bg); }
+.badge-danger { color: var(--color-danger);  border-color: var(--color-danger-border);  background: var(--color-danger-bg);  }
+.badge-info   { color: var(--color-info);    border-color: var(--color-info-border);    background: var(--color-info-bg);    }
+
+
+/* ─────────────────────────────────────────
+   17. PROGRESS BARS
+───────────────────────────────────────── */
+.px-progress-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+.px-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.px-progress-label span:last-child { color: var(--accent); }
+.px-progress-bg {
+  height: 1rem;
+  background: #111;
+  border: 0.2rem solid #000;
+  overflow: hidden;
+}
+.px-progress-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  transition: width 0.4s ease;
+}
+.px-progress-fill.accent { background: var(--progress-accent-fill); }
+.px-progress-fill.warn {
+  background: repeating-linear-gradient(
+    90deg, var(--color-warning) 0px, var(--color-warning) 5px,
+    var(--color-warning-border) 5px, var(--color-warning-border) 7px
+  );
+}
+.px-progress-fill.danger {
+  background: repeating-linear-gradient(
+    90deg, var(--color-danger) 0px, var(--color-danger) 5px,
+    #aa0000 5px, #aa0000 7px
+  );
+}
+
+
+/* ─────────────────────────────────────────
+   18. TABLES
+───────────────────────────────────────── */
+.px-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.px-table th {
+  color: var(--table-head-color);
+  padding: 0.6rem 0.8rem;
+  border-bottom: 0.2rem solid var(--table-head-border);
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.px-table td {
+  color: var(--color-text-on-panel);
+  padding: 0.7rem 0.8rem;
+  border-bottom: 0.1rem solid var(--table-border);
+  vertical-align: middle;
+}
+.px-table tbody tr:hover td { background: var(--table-row-hover); }
+.px-table tbody tr:last-child td { border-bottom: none; }
+
+/* Scrollable table wrapper for small screens */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* ─────────────────────────────────────────
+   19. FORM INPUTS
+───────────────────────────────────────── */
+.px-input,
+.px-select {
+  background: var(--input-bg);
+  border: 0.2rem solid var(--input-border);
+  color: var(--input-color);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  outline: none;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  /* Minimum touch target */
+  min-height: 3.6rem;
+}
+.px-input::placeholder { color: var(--color-text-muted); }
+.px-input:focus,
+.px-select:focus { border-color: var(--color-warning); }
+
+
+/* ─────────────────────────────────────────
+   20. STAT BOXES
+───────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.8rem;
+}
+.stat-box {
+  background: rgba(0,0,0,0.55);
+  border: 0.2rem solid #000;
+  outline: 0.1rem solid #333;
+  padding: 0.8rem 1rem;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+.stat-value {
+  font-size: 1.8rem;
+  color: var(--stat-value-color);
+  text-shadow: var(--stat-value-shadow);
+}
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 0.3rem;
+}
+
+
+/* ─────────────────────────────────────────
+   21. LOG ROWS
+───────────────────────────────────────── */
+.log-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 0.1rem solid var(--table-border);
+  font-size: 0.9rem;
+  color: var(--color-text-on-panel);
+}
+.log-row:last-child { border-bottom: none; }
+.log-dot { width: 1rem; height: 1rem; flex-shrink: 0; }
+.log-dot-in    { background: var(--color-success); }
+.log-dot-out   { background: var(--color-danger);  }
+.log-dot-break { background: var(--color-warning); }
+.log-info { flex: 1; }
+.log-type { color: var(--color-text-primary); font-size: 0.9rem; }
+.log-time { color: var(--accent); font-size: 0.8rem; margin-top: 0.2rem; }
+.log-dur  { font-size: 0.8rem; color: var(--color-text-muted); }
+
+
+/* ─────────────────────────────────────────
+   22. PIXEL TOGGLE
+───────────────────────────────────────── */
+.px-toggle {
+  width: 3.2rem;
+  height: 1.6rem;
+  background: var(--toggle-off-bg);
+  border: 0.2rem solid var(--toggle-off-border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.px-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.1rem;
+  left: 0.1rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: #fff;
+  transition: left 0.12s;
+}
+.px-toggle.on { background: var(--toggle-on-bg); border-color: var(--toggle-on-border); }
+.px-toggle.on::after { left: 1.8rem; }
+
+
+/* ─────────────────────────────────────────
+   23. CLOCK
+───────────────────────────────────────── */
+.px-clock-big {
+  font-size: 3.2rem;
+  color: var(--clock-color);
+  text-shadow: var(--clock-shadow);
+  text-align: center;
+  letter-spacing: 0.3rem;
+  padding: 0.8rem 0 0.4rem;
+  line-height: 1;
+}
+.px-clock-sub {
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+
+/* ─────────────────────────────────────────
+   24. KANBAN
+───────────────────────────────────────── */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1rem;
+}
+.kanban-col {
+  background: var(--kanban-col-bg);
+  border: 0.2rem solid var(--kanban-col-border);
+  padding: 1rem;
+}
+.kanban-col-title {
+  font-size: 0.9rem;
+  color: var(--accent);
+  border-bottom: 0.2rem solid var(--color-border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+.kanban-card {
+  background: var(--kanban-card-bg);
+  border: 0.2rem solid var(--kanban-card-border);
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.kanban-card:last-child { margin-bottom: 0; }
+.kanban-card-name {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.4rem;
+}
+.kanban-card-meta { font-size: 0.8rem; color: var(--color-text-muted); }
+
+
+/* ─────────────────────────────────────────
+   25. UTILITIES
+───────────────────────────────────────── */
+.flex            { display: flex; }
+.flex-col        { flex-direction: column; }
+.items-center    { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-4  { gap: 0.4rem; } .gap-6  { gap: 0.6rem; }
+.gap-8  { gap: 0.8rem; } .gap-10 { gap: 1rem;   }
+.flex-1 { flex: 1; }     .min-w-0 { min-width: 0; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.8rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0.8rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0.8rem; }
+
+.text-accent   { color: var(--accent); }
+.text-muted    { color: var(--color-text-muted); }
+.text-success  { color: var(--color-success); }
+.text-warning  { color: var(--color-warning); }
+.text-danger   { color: var(--color-danger); }
+.text-value    { color: var(--stat-value-color); text-shadow: var(--stat-value-shadow); }
+
+.mt-4 { margin-top: 0.4rem; } .mt-6 { margin-top: 0.6rem; }
+.mt-8 { margin-top: 0.8rem; } .mt-10{ margin-top: 1rem;   }
+.mb-4 { margin-bottom: 0.4rem; } .mb-6 { margin-bottom: 0.6rem; }
+.mb-8 { margin-bottom: 0.8rem; }
+
+.w-full { width: 100%; }  .h-full { height: 100%; }
+.overflow-auto   { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+
+.px-divider { width: 100%; height: 0.2rem; background: var(--color-border); margin: 0.8rem 0; }
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-label {
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.08rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 0.1rem solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   26. DESKTOP OVERRIDES  (≥768px)
+   Mobile-first approach: base styles = mobile.
+   Everything below ADDS back desktop behaviour.
+═══════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+
+  /* Sidebar: back to normal static panel, always visible */
+  .sidebar {
+    position: relative;
+    width: var(--sidebar-width, 20rem);
+    height: auto;
+    max-width: none;
+    transform: none !important;   /* never slide off-screen */
+    box-shadow: none;
+    transition: none;
+  }
+
+  /* Hide mobile-only controls */
+  .hamburger     { display: none; }
+  .sidebar-close { display: none; }
+  .sidebar-backdrop { display: none !important; }
+
+  /* Topbar date visible */
+  .topbar-date { display: inline; }
+
+  /* Score strip full */
+  .score-strip .score-divider,
+  .score-strip .score-item { display: inline-flex; }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   27. TABLET TWEAKS  (768px – 1023px)
+═══════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .sidebar { width: 18rem; }
+
+  .topbar-date { display: none; }
+
+  .score-strip { font-size: 0.9rem; }
+
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .kanban-board { grid-template-columns: 1fr; }
+
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .px-clock-big { font-size: 2.4rem; }
+
+  .hud-label { display: none; }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   28. MOBILE-ONLY OVERRIDES  (≤767px)
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* === SIDEBAR DRAWER STYLES (CRITICAL FOR MOBILE) === */
+  .sidebar {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    width: 85vw !important;
+    max-width: 28rem !important;
+    height: 100% !important;
+    z-index: 1000 !important;
+    box-shadow: 0.4rem 0 2rem rgba(0, 0, 0, 0.6) !important;
+    /* Make sidebar background more solid */
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: blur(0px) !important; /* Remove any blur if present */
+  }
+  
+  .sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  /* Make hamburger visible and clickable */
+  .hamburger {
+    display: flex !important;
+    background: rgba(0, 0, 0, 0.8);
+    border: 0.2rem solid var(--color-warning);
+    z-index: 100;
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .hamburger span {
+    background: var(--color-warning);
+  }
+
+  /* Close button visible and clickable */
+  .sidebar-close {
+    display: flex !important;
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 0.2rem solid var(--color-danger);
+    color: var(--color-text-primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Backdrop overlay - ONLY this should be dark */
+  .sidebar-backdrop {
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.75) !important;
+    z-index: 999 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+    pointer-events: none !important;
+  }
+  
+  .sidebar-backdrop.visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Prevent body scroll when sidebar is open */
+  body.sidebar-open {
+    overflow: hidden !important;
+  }
+
+  /* Nav items: bigger touch targets and ensure they're visible */
+  .nav-item { 
+    padding: 1.4rem 1.2rem; 
+    font-size: 1.2rem;
+    min-height: 4.8rem;
+    background: rgba(0, 0, 0, 0.6) !important; /* Make nav items more visible */
+  }
+
+  /* Make sure nav items are clickable */
+  .sidebar-nav {
+    pointer-events: auto;
+  }
+
+  /* Topbar adjustments */
+  .topbar { 
+    padding: 0.8rem 1rem; 
+    gap: 0.6rem; 
+  }
+  .topbar-title { font-size: 1rem; }
+
+  /* Score strip: keep hours only */
+  .score-strip .score-divider,
+  .score-strip .score-item:last-child { display: none; }
+
+  /* Action button */
+  #topbar-action { 
+    font-size: 0.8rem; 
+    padding: 0.8rem 0.9rem; 
+    min-height: 3.2rem; 
+  }
+
+  /* Content */
+  .page-content { 
+    padding: 0.8rem; 
+    gap: 0.8rem; 
+  }
+
+  /* HUD */
+  .hud-bar { 
+    padding: 0.5rem 0.8rem; 
+    gap: 0.8rem; 
+  }
+  .hud-label  { display: none; }
+  .hud-status { display: none; }
+
+  /* Stat grid */
+  .stat-grid { 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+  }
+
+  /* Clock */
+  .px-clock-big { 
+    font-size: 2rem; 
+    letter-spacing: 0.1rem; 
+  }
+  .px-clock-sub { font-size: 0.8rem; }
+
+  /* Grid utilities */
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+
+  /* Kanban */
+  .kanban-board { grid-template-columns: 1fr; }
+
+  /* Tables */
+  .px-table { font-size: 0.8rem; }
+  .px-table th,
+  .px-table td { padding: 0.6rem; }
+
+  /* Panels */
+  .px-panel-title { font-size: 0.9rem; }
+
+  /* Filter row */
+  .filter-row { 
+    flex-direction: column; 
+    align-items: stretch; 
+  }
+  .filter-row .px-input,
+  .filter-row .px-select { width: 100%; }
+
+  /* Badges */
+  .badge { 
+    font-size: 0.7rem; 
+    padding: 0.2rem 0.5rem; 
+  }
+
+  /* Full-width button helper */
+  .px-btn-block { width: 100%; }
+
+  /* User block */
+  .user-name { font-size: 0.9rem; }
+  .user-role  { font-size: 0.7rem; }
+  .hearts .heart { width: 1.2rem; height: 1.2rem; }
+}

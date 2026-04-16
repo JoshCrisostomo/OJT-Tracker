@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — OJT Tracker{% endblock %}
+{% block page_title %}DASHBOARD{% endblock %}
+{% block topbar_action %}+ LOG ENTRY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/dashboard.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+{# ── ROW 1: STAT CARDS ── #}
+<div class="dash-stat-row">
+
+  <div class="stat-box stat-box--accent">
+    <div class="stat-label">HOURS TODAY</div>
+    <div class="stat-value" id="stat-today">6h 24m</div>
+    <div class="stat-sub">TARGET: 8H</div>
+    <div class="stat-bar">
+      <div class="stat-bar-fill" style="width: 80%;"></div>
+    </div>
+  </div>
+
+  <div class="stat-box">
+    <div class="stat-label">TOTAL OJT HRS</div>
+    <div class="stat-value" id="stat-total">312</div>
+    <div class="stat-sub">OF 500H REQUIRED</div>
+  </div>
+
+  <div class="stat-box">
+    <div class="stat-label">DAYS DONE</div>
+    <div class="stat-value" id="stat-days">39</div>
+    <div class="stat-sub">OF 62 TOTAL</div>
+  </div>
+
+  <div class="stat-box">
+    <div class="stat-label">ABSENCES</div>
+    <div class="stat-value stat-value--danger" id="stat-abs">2</div>
+    <div class="stat-sub">MAX ALLOWED: 5</div>
+  </div>
+
+</div>
+
+
+{# ── ROW 2: CLOCK + WEEKLY MAP ── #}
+<div class="dash-row-2">
+
+  {# Clock panel #}
+  <div class="px-panel dash-clock-panel">
+    <div class="px-panel-title">CLOCK UNIT</div>
+
+    <div class="clock-status-row">
+      <span class="badge badge-ok" id="clock-status-badge">● CLOCKED IN</span>
+      <span class="clock-checkin-time" id="clock-checkin-label">SINCE 7:00 AM</span>
+    </div>
+
+    <div class="px-clock-big" id="live-clock">--:--:--</div>
+    <div class="px-clock-sub" id="live-date">LOADING...</div>
+
+    <div class="px-progress-wrap" style="margin: 0.6rem 0 1rem;">
+      <div class="px-progress-label">
+        <span>DAILY PROGRESS</span>
+        <span id="daily-pct">80%</span>
+      </div>
+      <div class="px-progress-bg">
+        <div class="px-progress-fill" id="daily-fill" style="width: 80%;"></div>
+      </div>
+    </div>
+
+    <div class="clock-btn-row">
+      <button class="px-btn px-btn-warning" id="btn-break">BREAK</button>
+      <button class="px-btn px-btn-danger"  id="btn-out">CLOCK OUT</button>
+    </div>
+  </div>
+
+  {# Weekly map panel #}
+  <div class="px-panel dash-week-panel">
+    <div class="px-panel-title">
+      WEEKLY MAP
+      <span class="badge badge-info">THIS WEEK</span>
+    </div>
+
+    <div class="week-chart">
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar" style="height: 85%;"></div>
+        </div>
+        <div class="week-day-label">MON</div>
+        <div class="week-day-hrs">7.5h</div>
+      </div>
+      <div class="week-bar-group week-bar-group--today">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--today" style="height: 68%;"></div>
+        </div>
+        <div class="week-day-label">TUE</div>
+        <div class="week-day-hrs">6.4h</div>
+      </div>
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--empty" style="height: 4%;"></div>
+        </div>
+        <div class="week-day-label">WED</div>
+        <div class="week-day-hrs">—</div>
+      </div>
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--empty" style="height: 4%;"></div>
+        </div>
+        <div class="week-day-label">THU</div>
+        <div class="week-day-hrs">—</div>
+      </div>
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--empty" style="height: 4%;"></div>
+        </div>
+        <div class="week-day-label">FRI</div>
+        <div class="week-day-hrs">—</div>
+      </div>
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--sat" style="height: 38%;"></div>
+        </div>
+        <div class="week-day-label">SAT</div>
+        <div class="week-day-hrs">3.5h</div>
+      </div>
+      <div class="week-bar-group">
+        <div class="week-bar-wrap">
+          <div class="week-bar week-bar--empty" style="height: 4%;"></div>
+        </div>
+        <div class="week-day-label">SUN</div>
+        <div class="week-day-hrs">—</div>
+      </div>
+    </div>
+
+    {# OJT overall progress #}
+    <div class="px-divider"></div>
+    <div class="px-progress-wrap">
+      <div class="px-progress-label">
+        <span>OJT COMPLETION</span>
+        <span>62% · 188H LEFT</span>
+      </div>
+      <div class="px-progress-bg">
+        <div class="px-progress-fill" style="width: 62%;"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+{# ── ROW 3: TIME LOG + QUEST LIST ── #}
+<div class="dash-row-3">
+
+  {# Today's time log #}
+  <div class="px-panel">
+    <div class="px-panel-title">
+      TODAY'S LOG
+      <span class="badge badge-ok">4 ENTRIES</span>
+    </div>
+
+    <div class="log-row">
+      <div class="log-dot log-dot-in"></div>
+      <div class="log-info">
+        <div class="log-type">CLOCK IN</div>
+        <div class="log-time">7:00 AM</div>
+      </div>
+    </div>
+    <div class="log-row">
+      <div class="log-dot log-dot-break"></div>
+      <div class="log-info">
+        <div class="log-type">BREAK START</div>
+        <div class="log-time">12:00 PM</div>
+      </div>
+      <div class="log-dur">1h</div>
+    </div>
+    <div class="log-row">
+      <div class="log-dot log-dot-in"></div>
+      <div class="log-info">
+        <div class="log-type">BREAK END</div>
+        <div class="log-time">1:00 PM</div>
+      </div>
+    </div>
+    <div class="log-row">
+      <div class="log-dot log-dot-break"></div>
+      <div class="log-info">
+        <div class="log-type">SHORT BREAK</div>
+        <div class="log-time">3:30 PM</div>
+      </div>
+      <div class="log-dur">15m</div>
+    </div>
+
+    <a href="{{ url_for('logs') }}" class="dash-view-all">
+      VIEW ALL LOGS ►
+    </a>
+  </div>
+
+  {# Quest / task list #}
+  <div class="px-panel">
+    <div class="px-panel-title">
+      QUEST LIST
+      <span class="badge badge-warn">2 ACTIVE</span>
+    </div>
+
+    <div class="quest-row quest-row--done">
+      <div class="quest-chk quest-chk--done">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+          <path d="M1.5 4L3 5.5L6.5 2" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="quest-pip quest-pip--high"></div>
+      <span class="quest-name">System orientation briefing</span>
+      <span class="quest-time">1h</span>
+    </div>
+
+    <div class="quest-row quest-row--done">
+      <div class="quest-chk quest-chk--done">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+          <path d="M1.5 4L3 5.5L6.5 2" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="quest-pip quest-pip--high"></div>
+      <span class="quest-name">Database schema review</span>
+      <span class="quest-time">2h</span>
+    </div>
+
+    <div class="quest-row">
+      <div class="quest-chk"></div>
+      <div class="quest-pip quest-pip--med"></div>
+      <span class="quest-name">UI mockup for module 3</span>
+      <span class="quest-time">3h</span>
+    </div>
+
+    <div class="quest-row">
+      <div class="quest-chk"></div>
+      <div class="quest-pip quest-pip--low"></div>
+      <span class="quest-name">Write daily report</span>
+      <span class="quest-time">30m</span>
+    </div>
+
+    <div class="quest-row">
+      <div class="quest-chk"></div>
+      <div class="quest-pip quest-pip--low"></div>
+      <span class="quest-name">Review supervisor feedback</span>
+      <span class="quest-time">20m</span>
+    </div>
+
+    <a href="{{ url_for('tasks') }}" class="dash-view-all">
+      VIEW ALL QUESTS ►
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+/* ══════════════════════════════════════
+   DASHBOARD JS
+══════════════════════════════════════ */
+
+/* ── Live clock ── */
+function tickClock() {
+  const now  = new Date();
+  const h    = String(now.getHours()).padStart(2, '0');
+  const m    = String(now.getMinutes()).padStart(2, '0');
+  const s    = String(now.getSeconds()).padStart(2, '0');
+
+  const days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY',
+                 'THURSDAY','FRIDAY','SATURDAY'];
+  const mons = ['JAN','FEB','MAR','APR','MAY','JUN',
+                 'JUL','AUG','SEP','OCT','NOV','DEC'];
+
+  const clockEl = document.getElementById('live-clock');
+  const dateEl  = document.getElementById('live-date');
+  if (clockEl) clockEl.textContent = `${h}:${m}:${s}`;
+  if (dateEl)  dateEl.textContent  =
+    `${days[now.getDay()]} · ${mons[now.getMonth()]} ${String(now.getDate()).padStart(2,'0')} ${now.getFullYear()}`;
+}
+tickClock();
+setInterval(tickClock, 1000);
+
+
+/* ── Clock in / break / out state ── */
+const STATE = { OUT: 'out', IN: 'in', BREAK: 'break' };
+let clockState = STATE.IN;   /* default: already clocked in for demo */
+
+const btnBreak  = document.getElementById('btn-break');
+const btnOut    = document.getElementById('btn-out');
+const badge     = document.getElementById('clock-status-badge');
+const sinceLabel= document.getElementById('clock-checkin-label');
+
+function setClockState(s) {
+  clockState = s;
+  badge.className = 'badge';
+  if (s === STATE.IN) {
+    badge.classList.add('badge-ok');
+    badge.textContent    = '● CLOCKED IN';
+    btnBreak.textContent = 'BREAK';
+    btnBreak.className   = 'px-btn px-btn-warning';
+    btnOut.textContent   = 'CLOCK OUT';
+    btnOut.disabled      = false;
+  } else if (s === STATE.BREAK) {
+    badge.classList.add('badge-warn');
+    badge.textContent    = '● ON BREAK';
+    btnBreak.textContent = 'END BREAK';
+    btnBreak.className   = 'px-btn px-btn-success';
+    btnOut.textContent   = 'CLOCK OUT';
+    btnOut.disabled      = false;
+  } else {
+    badge.classList.add('badge-danger');
+    badge.textContent    = '● CLOCKED OUT';
+    btnBreak.textContent = 'CLOCK IN';
+    btnBreak.className   = 'px-btn px-btn-success';
+    btnOut.disabled      = true;
+  }
+  sinceLabel.textContent = 'SINCE ' + new Date().toLocaleTimeString(
+    [], { hour: '2-digit', minute: '2-digit' }
+  ).toUpperCase();
+}
+
+btnBreak.addEventListener('click', () => {
+  if (clockState === STATE.OUT)   setClockState(STATE.IN);
+  else if (clockState === STATE.IN)    setClockState(STATE.BREAK);
+  else                                 setClockState(STATE.IN);
+});
+
+btnOut.addEventListener('click', () => {
+  if (clockState !== STATE.OUT) setClockState(STATE.OUT);
+});
+
+
+/* ── Sync HUD bar with dashboard data ── */
+updateHUD({ hours: 312, day: 39, total: 62, pct: 62, remaining: 188 });
+</script>
+{% endblock %}

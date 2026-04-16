@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Time Logs — OJT Tracker{% endblock %}
+{% block page_title %}TIME LOGS{% endblock %}
+{% block topbar_action %}+ ADD ENTRY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/logs.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+{# ── SUMMARY STRIP ── #}
+<div class="logs-summary-row">
+  <div class="logs-stat">
+    <div class="stat-label">THIS WEEK</div>
+    <div class="stat-value">13.9h</div>
+  </div>
+  <div class="logs-stat">
+    <div class="stat-label">THIS MONTH</div>
+    <div class="stat-value">64h</div>
+  </div>
+  <div class="logs-stat">
+    <div class="stat-label">TOTAL LOGGED</div>
+    <div class="stat-value">312h</div>
+  </div>
+  <div class="logs-stat">
+    <div class="stat-label">BREAKS TODAY</div>
+    <div class="stat-value">1h 15m</div>
+  </div>
+  <div class="logs-export-wrap">
+    <button class="px-btn px-btn-success">CSV</button>
+    <button class="px-btn px-btn-warning">PDF / DTR</button>
+  </div>
+</div>
+
+
+{# ── MAIN LAYOUT: FILTERS + TABLE ── #}
+<div class="logs-layout">
+
+  {# Sidebar filters #}
+  <div class="logs-filters px-panel">
+    <div class="px-panel-title">FILTER</div>
+
+    <div class="filter-group">
+      <label class="filter-label">MONTH</label>
+      <select class="px-select">
+        <option>APRIL 2026</option>
+        <option>MARCH 2026</option>
+        <option>FEBRUARY 2026</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">ENTRY TYPE</label>
+      <select class="px-select">
+        <option>ALL TYPES</option>
+        <option>CLOCK IN/OUT</option>
+        <option>BREAK</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">STATUS</label>
+      <select class="px-select">
+        <option>ALL</option>
+        <option>COMPLETE</option>
+        <option>SHORT</option>
+        <option>ABSENT</option>
+        <option>FLAGGED</option>
+      </select>
+    </div>
+
+    <button class="px-btn px-btn-info w-full mt-8">APPLY</button>
+    <button class="px-btn px-btn-ghost w-full mt-6">RESET</button>
+
+    <div class="px-divider"></div>
+
+    <div class="px-panel-title" style="margin-bottom:0.6rem;">SUMMARY</div>
+    <div class="filter-mini-stat">
+      <span class="filter-mini-label">PRESENT</span>
+      <span class="filter-mini-val text-success">39</span>
+    </div>
+    <div class="filter-mini-stat">
+      <span class="filter-mini-label">ABSENT</span>
+      <span class="filter-mini-val text-danger">2</span>
+    </div>
+    <div class="filter-mini-stat">
+      <span class="filter-mini-label">SHORT DAYS</span>
+      <span class="filter-mini-val text-warning">3</span>
+    </div>
+    <div class="filter-mini-stat">
+      <span class="filter-mini-label">REST DAYS</span>
+      <span class="filter-mini-val text-muted">8</span>
+    </div>
+  </div>
+
+  {# Table panel #}
+  <div class="px-panel logs-table-panel">
+    <div class="px-panel-title">
+      LOG HISTORY
+      <span class="badge badge-info">APRIL 2026</span>
+      <span class="logs-entry-count">14 ENTRIES</span>
+    </div>
+
+    <div class="filter-row">
+      <input class="px-input logs-search" type="text" placeholder="SEARCH LOGS...">
+    </div>
+
+    <div class="table-scroll">
+      <table class="px-table">
+        <thead>
+          <tr>
+            <th>DATE</th>
+            <th>DAY</th>
+            <th>TIME IN</th>
+            <th>TIME OUT</th>
+            <th>BREAK</th>
+            <th>TOTAL HRS</th>
+            <th>STATUS</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="log-row-ongoing">
+            <td>APR 14</td>
+            <td>TUE</td>
+            <td>7:00 AM</td>
+            <td>—</td>
+            <td>1h 15m</td>
+            <td class="text-warning">6h 24m</td>
+            <td><span class="badge badge-warn">ONGOING</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr>
+            <td>APR 13</td>
+            <td>MON</td>
+            <td>7:02 AM</td>
+            <td>4:00 PM</td>
+            <td>1h</td>
+            <td class="text-success">7h 58m</td>
+            <td><span class="badge badge-ok">COMPLETE</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr class="logs-row-rest">
+            <td>APR 12</td>
+            <td>SUN</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge-info">REST</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>APR 11</td>
+            <td>SAT</td>
+            <td>8:00 AM</td>
+            <td>11:30 AM</td>
+            <td>—</td>
+            <td class="text-warning">3h 30m</td>
+            <td><span class="badge badge-warn">SHORT</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr>
+            <td>APR 10</td>
+            <td>FRI</td>
+            <td>7:00 AM</td>
+            <td>4:00 PM</td>
+            <td>1h</td>
+            <td class="text-success">8h 00m</td>
+            <td><span class="badge badge-ok">COMPLETE</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr>
+            <td>APR 09</td>
+            <td>THU</td>
+            <td>7:05 AM</td>
+            <td>4:00 PM</td>
+            <td>1h</td>
+            <td class="text-success">7h 55m</td>
+            <td><span class="badge badge-ok">COMPLETE</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr class="logs-row-absent">
+            <td>APR 08</td>
+            <td>WED</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="text-danger">0h</td>
+            <td><span class="badge badge-danger">ABSENT</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>APR 07</td>
+            <td>TUE</td>
+            <td>7:00 AM</td>
+            <td>4:00 PM</td>
+            <td>1h</td>
+            <td class="text-success">8h 00m</td>
+            <td><span class="badge badge-ok">COMPLETE</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+          <tr>
+            <td>APR 06</td>
+            <td>MON</td>
+            <td>7:10 AM</td>
+            <td>4:00 PM</td>
+            <td>1h</td>
+            <td class="text-success">7h 50m</td>
+            <td><span class="badge badge-ok">COMPLETE</span></td>
+            <td><button class="px-btn px-btn-ghost logs-edit-btn">EDIT</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="logs-pagination">
+      <button class="px-btn px-btn-ghost logs-page-btn">◄ PREV</button>
+      <span class="logs-page-info">PAGE 1 OF 2</span>
+      <button class="px-btn px-btn-ghost logs-page-btn">NEXT ►</button>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+updateHUD({ hours: 312, day: 39, total: 62, pct: 62, remaining: 188 });
+
+/* Search filter */
+document.querySelector('.logs-search').addEventListener('input', function () {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.px-table tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+{% endblock %}

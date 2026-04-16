@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — OJT Tracker{% endblock %}
+{% block page_title %}SETTINGS{% endblock %}
+{% block topbar_action %}SAVE CHANGES{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/settings.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+{# ── SETTINGS LAYOUT: CATEGORY TABS + PANEL ── #}
+<div class="settings-layout">
+
+  {# Left: Category nav #}
+  <div class="settings-nav px-panel">
+    <div class="px-panel-title">CATEGORIES</div>
+    <div class="settings-nav-list">
+      <div class="settings-nav-item active" data-tab="profile"       onclick="setTab('profile')">
+        <span class="nav-pip" style="background:var(--pip-dashboard);"></span>PROFILE
+      </div>
+      <div class="settings-nav-item" data-tab="ojt"          onclick="setTab('ojt')">
+        <span class="nav-pip" style="background:var(--pip-logs);"></span>OJT CONFIG
+      </div>
+      <div class="settings-nav-item" data-tab="notifications" onclick="setTab('notifications')">
+        <span class="nav-pip" style="background:var(--pip-tasks);"></span>NOTIFICATIONS
+      </div>
+      <div class="settings-nav-item" data-tab="appearance"   onclick="setTab('appearance')">
+        <span class="nav-pip" style="background:var(--pip-reports);"></span>APPEARANCE
+      </div>
+      <div class="settings-nav-item" data-tab="about"        onclick="setTab('about')">
+        <span class="nav-pip" style="background:var(--pip-settings);"></span>ABOUT
+      </div>
+    </div>
+  </div>
+
+
+  {# Right: Tab panels #}
+  <div class="settings-panels">
+
+    {# ── PROFILE ── #}
+    <div class="settings-tab px-panel" id="tab-profile">
+      <div class="px-panel-title">PROFILE</div>
+
+      <div class="settings-avatar-row">
+        <div class="settings-avatar" id="settings-avatar">
+          <img src="{{ url_for('static', filename='assets/profile.svg') }}"
+               alt="Profile" class="avatar-svg" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <button class="px-btn px-btn-ghost">CHANGE PHOTO</button>
+          <div class="settings-hint">SVG, PNG or JPG · MAX 1MB</div>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-field">
+          <label class="settings-label">FULL NAME</label>
+          <input class="px-input" type="text" value="JUAN DELA CRUZ">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">STUDENT ID</label>
+          <input class="px-input" type="text" value="2021-00123">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">COURSE</label>
+          <input class="px-input" type="text" value="BSIT">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">YEAR / SECTION</label>
+          <input class="px-input" type="text" value="4-A">
+        </div>
+        <div class="settings-field settings-field--full">
+          <label class="settings-label">SCHOOL / UNIVERSITY</label>
+          <input class="px-input" type="text" value="POLYTECHNIC UNIVERSITY OF THE PHILIPPINES">
+        </div>
+        <div class="settings-field settings-field--full">
+          <label class="settings-label">COMPANY / ESTABLISHMENT</label>
+          <input class="px-input" type="text" value="ACME CORPORATION">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">SUPERVISOR NAME</label>
+          <input class="px-input" type="text" value="RIZAL, JOSE P.">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">SUPERVISOR EMAIL</label>
+          <input class="px-input" type="email" value="j.rizal@acme.com">
+        </div>
+      </div>
+    </div>
+
+
+    {# ── OJT CONFIG ── #}
+    <div class="settings-tab px-panel" id="tab-ojt" style="display:none;">
+      <div class="px-panel-title">OJT CONFIGURATION</div>
+
+      <div class="settings-grid">
+        <div class="settings-field">
+          <label class="settings-label">REQUIRED HOURS</label>
+          <input class="px-input" type="number" value="500">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">DAILY TARGET (HRS)</label>
+          <input class="px-input" type="number" value="8">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">START DATE</label>
+          <input class="px-input" type="date" value="2026-02-24">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">END DATE</label>
+          <input class="px-input" type="date" value="2026-05-22">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">MAX ABSENCES ALLOWED</label>
+          <input class="px-input" type="number" value="5">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">BREAK DURATION (MIN)</label>
+          <input class="px-input" type="number" value="60">
+        </div>
+      </div>
+
+      <div class="px-divider"></div>
+
+      <div class="settings-label" style="margin-bottom:0.8rem;">WORK DAYS</div>
+      <div class="workdays-row">
+        <button class="workday-btn active">MON</button>
+        <button class="workday-btn active">TUE</button>
+        <button class="workday-btn active">WED</button>
+        <button class="workday-btn active">THU</button>
+        <button class="workday-btn active">FRI</button>
+        <button class="workday-btn">SAT</button>
+        <button class="workday-btn">SUN</button>
+      </div>
+
+      <div class="px-divider"></div>
+
+      <div class="settings-label" style="margin-bottom:0.8rem;">OJT PROGRESS</div>
+      <div class="px-progress-wrap">
+        <div class="px-progress-label">
+          <span>HOURS LOGGED</span>
+          <span>312 / 500 HRS</span>
+        </div>
+        <div class="px-progress-bg">
+          <div class="px-progress-fill" style="width:62%;"></div>
+        </div>
+      </div>
+    </div>
+
+
+    {# ── NOTIFICATIONS ── #}
+    <div class="settings-tab px-panel" id="tab-notifications" style="display:none;">
+      <div class="px-panel-title">NOTIFICATIONS</div>
+
+      <div class="settings-toggle-list">
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">CLOCK-IN REMINDER</div>
+            <div class="settings-toggle-desc">ALERT BEFORE YOUR SCHEDULED CLOCK-IN TIME</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">BREAK REMINDER</div>
+            <div class="settings-toggle-desc">NOTIFY WHEN BREAK TIME IS REACHED</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">CLOCK-OUT REMINDER</div>
+            <div class="settings-toggle-desc">ALERT AT END OF DAILY TARGET HOURS</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">DAILY SUMMARY</div>
+            <div class="settings-toggle-desc">SEND SUMMARY REPORT AT END OF DAY</div>
+          </div>
+          <div class="px-toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">ABSENCE ALERT</div>
+            <div class="settings-toggle-desc">WARN WHEN ABSENCE COUNT IS HIGH</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">GOAL REACHED</div>
+            <div class="settings-toggle-desc">CELEBRATE WHEN DAILY / TOTAL TARGET IS HIT</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+      </div>
+
+      <div class="px-divider"></div>
+
+      <div class="settings-grid">
+        <div class="settings-field">
+          <label class="settings-label">REMINDER TIME</label>
+          <input class="px-input" type="time" value="06:45">
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">SOUND</label>
+          <select class="px-select">
+            <option>PIXEL BEEP</option>
+            <option>CHIME</option>
+            <option>NONE</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+
+    {# ── APPEARANCE ── #}
+    <div class="settings-tab px-panel" id="tab-appearance" style="display:none;">
+      <div class="px-panel-title">APPEARANCE</div>
+
+      <div class="settings-grid">
+        <div class="settings-field">
+          <label class="settings-label">THEME MODE</label>
+          <select class="px-select" onchange="applyThemeFromSelect(this.value)">
+            <option value="day">☀ DAY MODE</option>
+            <option value="night">★ NIGHT MODE</option>
+          </select>
+        </div>
+        <div class="settings-field">
+          <label class="settings-label">FONT SIZE</label>
+          <select class="px-select">
+            <option>NORMAL</option>
+            <option>LARGE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="px-divider"></div>
+      <div class="settings-label" style="margin-bottom:0.8rem;">EFFECTS</div>
+
+      <div class="settings-toggle-list">
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">PIXEL BACKGROUND</div>
+            <div class="settings-toggle-desc">SHOW PIXEL ART SCENE BEHIND THE UI</div>
+          </div>
+          <div class="px-toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="settings-toggle-row">
+          <div class="settings-toggle-info">
+            <div class="settings-toggle-label">SCANLINE FX</div>
+            <div class="settings-toggle-desc">RETRO CRT SCANLINE OVERLAY</div>
+          </div>
+          <div class="px-toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <div class="px-divider"></div>
+    </div>
+
+
+    {# ── ABOUT ── #}
+    <div class="settings-tab px-panel" id="tab-about" style="display:none;">
+      <div class="px-panel-title">ABOUT</div>
+
+      <div class="about-logo-row">
+        <div class="about-logo-icon">
+          <svg width="28" height="28" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="5.5" stroke="var(--accent)" stroke-width="1.2"/>
+            <path d="M7 4V7L9 9" stroke="var(--color-text-primary)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="about-app-name">OJT TRACKER</div>
+          <div class="about-version">PIXEL EDITION · v1.0.0</div>
+        </div>
+      </div>
+
+      <div class="px-divider"></div>
+
+      <div class="about-row">
+        <span class="about-label">BUILT WITH</span>
+        <span class="about-val">FLASK · PYTHON · PIXEL CSS</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">FONT</span>
+        <span class="about-val">PRESS START 2P</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">LAST UPDATED</span>
+        <span class="about-val">APRIL 2026</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">DEVELOPER</span>
+        <span class="about-val">JUAN DELA CRUZ</span>
+      </div>
+
+      <div class="px-divider"></div>
+
+      <button class="px-btn px-btn-danger" style="font-size:0.8rem;">
+        RESET ALL DATA
+      </button>
+    </div>
+
+  </div>
+  {# /settings-panels #}
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+updateHUD({ hours: 312, day: 39, total: 62, pct: 62, remaining: 188 });
+
+/* ── Tab switcher ── */
+function setTab(tab) {
+  document.querySelectorAll('.settings-tab').forEach(el => {
+    el.style.display = el.id === 'tab-' + tab ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.settings-nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === tab);
+  });
+  localStorage.setItem('ojt-settings-tab', tab);
+}
+setTab(localStorage.getItem('ojt-settings-tab') || 'profile');
+
+/* ── Work day toggle ── */
+document.querySelectorAll('.workday-btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.toggle('active'));
+});
+
+/* ── Accent swatches ── */
+document.querySelectorAll('.accent-swatch').forEach(sw => {
+  sw.addEventListener('click', function () {
+    document.querySelectorAll('.accent-swatch').forEach(s => s.classList.remove('accent-swatch--active'));
+    this.classList.add('accent-swatch--active');
+  });
+});
+
+/* ── Theme select sync ── */
+function applyThemeFromSelect(val) {
+  document.documentElement.setAttribute('data-theme', val);
+  document.getElementById('toggle-icon').textContent = val === 'day' ? '☀' : '★';
+  localStorage.setItem('ojt-theme', val);
+}
+/* Sync select to current theme on load */
+const sel = document.querySelector('[onchange*="applyThemeFromSelect"]');
+if (sel) sel.value = localStorage.getItem('ojt-theme') || 'day';
+
+/* ── Save button ── */
+setTopbarAction('SAVE CHANGES', () => {
+  const btn = document.getElementById('topbar-action');
+  btn.textContent = 'SAVED ✓';
+  setTimeout(() => { btn.textContent = 'SAVE CHANGES'; }, 2000);
+});
+</script>
+{% endblock %}

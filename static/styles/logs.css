@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════
+   LOGS.CSS  —  OJT Pixel Tracker
+═══════════════════════════════════════════════════════ */
+
+/* ── Summary strip ── */
+.logs-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.logs-stat {
+  background: var(--panel-bg);
+  border: 0.3rem solid var(--panel-border);
+  outline: 0.2rem solid var(--panel-outline);
+  outline-offset: -0.3rem;
+  padding: 0.8rem 1.2rem;
+  flex: 1;
+  min-width: 10rem;
+}
+
+.logs-stat .stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.logs-stat .stat-value {
+  font-size: 1.6rem;
+  color: var(--stat-value-color);
+  text-shadow: var(--stat-value-shadow);
+}
+
+.logs-export-wrap {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* ── Main layout ── */
+.logs-layout {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: 0.8rem;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Filter sidebar ── */
+.logs-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+}
+
+.filter-group {
+  margin-bottom: 0.8rem;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06rem;
+}
+
+.filter-mini-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 0.1rem solid var(--color-border);
+  font-size: 0.8rem;
+}
+.filter-mini-stat:last-child { border-bottom: none; }
+
+.filter-mini-label { color: var(--color-text-muted); }
+.filter-mini-val   { font-size: 1rem; }
+
+/* ── Table panel ── */
+.logs-table-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.logs-entry-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+.logs-search { margin-bottom: 0; }
+
+/* Edit button */
+.logs-edit-btn {
+  font-size: 0.7rem;
+  padding: 0.4rem 0.7rem;
+  min-height: unset;
+}
+
+/* Row tinting */
+.log-row-ongoing td { background: rgba(255, 215, 0, 0.04); }
+.logs-row-absent td { background: rgba(255, 60, 60, 0.06); }
+.logs-row-rest td   { opacity: 0.5; }
+
+/* Pagination */
+.logs-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 0.1rem solid var(--color-border);
+}
+
+.logs-page-btn {
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  min-height: unset;
+}
+
+.logs-page-info {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+
+/* ═══════════════════════════════════════
+   TABLET
+═══════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .logs-layout {
+    grid-template-columns: 16rem 1fr;
+  }
+  .logs-summary-row {
+    flex-wrap: wrap;
+  }
+  .logs-stat {
+    min-width: 8rem;
+  }
+}
+
+
+/* ═══════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════ */
+@media (max-width: 767px) {
+  .logs-summary-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .logs-export-wrap {
+    grid-column: span 2;
+    justify-content: stretch;
+  }
+  .logs-export-wrap .px-btn { flex: 1; }
+
+  .logs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .logs-filters {
+    order: 2;  /* filters below table on mobile */
+  }
+
+  .logs-table-panel {
+    order: 1;
+  }
+
+  .logs-entry-count { display: none; }
+
+  .logs-edit-btn { display: none; } /* hide edit on mobile, tap row instead */
+}

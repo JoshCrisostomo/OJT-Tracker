@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks — OJT Tracker{% endblock %}
+{% block page_title %}TASKS{% endblock %}
+{% block topbar_action %}+ NEW QUEST{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/tasks.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+{# ── SUMMARY + VIEW TOGGLE ── #}
+<div class="tasks-top-row">
+  <div class="tasks-summary-strip">
+    <div class="tasks-stat">
+      <div class="stat-label">DONE TODAY</div>
+      <div class="stat-value text-success">2/4</div>
+    </div>
+    <div class="tasks-stat">
+      <div class="stat-label">IN PROGRESS</div>
+      <div class="stat-value text-warning">1</div>
+    </div>
+    <div class="tasks-stat">
+      <div class="stat-label">TOTAL DONE</div>
+      <div class="stat-value">48</div>
+    </div>
+    <div class="tasks-stat">
+      <div class="stat-label">OVERDUE</div>
+      <div class="stat-value text-danger">0</div>
+    </div>
+  </div>
+
+  <div class="tasks-view-toggle">
+    <button class="px-btn tasks-view-btn active" id="btn-list" onclick="setView('list')">☰ LIST</button>
+    <button class="px-btn tasks-view-btn" id="btn-kanban" onclick="setView('kanban')">⊞ BOARD</button>
+  </div>
+</div>
+
+
+{# ── LAYOUT: FILTERS + CONTENT ── #}
+<div class="tasks-layout">
+
+  {# Sidebar filters #}
+  <div class="tasks-filters px-panel">
+    <div class="px-panel-title">FILTER</div>
+
+    <div class="filter-group">
+      <label class="filter-label">SEARCH</label>
+      <input class="px-input" type="text" id="task-search" placeholder="SEARCH...">
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">DATE</label>
+      <select class="px-select" id="filter-date">
+        <option value="all">ALL DATES</option>
+        <option value="today" selected>TODAY</option>
+        <option value="week">THIS WEEK</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">PRIORITY</label>
+      <select class="px-select" id="filter-priority">
+        <option value="all">ALL</option>
+        <option value="high">HIGH</option>
+        <option value="med">MEDIUM</option>
+        <option value="low">LOW</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">STATUS</label>
+      <select class="px-select" id="filter-status">
+        <option value="all">ALL</option>
+        <option value="pending">PENDING</option>
+        <option value="inprog">IN PROGRESS</option>
+        <option value="done">DONE</option>
+      </select>
+    </div>
+
+    <button class="px-btn px-btn-info w-full mt-8">APPLY</button>
+    <button class="px-btn px-btn-ghost w-full mt-6">RESET</button>
+
+    <div class="px-divider"></div>
+
+    <div class="px-panel-title" style="margin-bottom:0.6rem;">PRIORITY</div>
+    <div class="filter-mini-stat">
+      <span class="tasks-pip tasks-pip--high"></span>
+      <span class="filter-mini-label">HIGH</span>
+      <span class="filter-mini-val text-danger">2</span>
+    </div>
+    <div class="filter-mini-stat">
+      <span class="tasks-pip tasks-pip--med"></span>
+      <span class="filter-mini-label">MEDIUM</span>
+      <span class="filter-mini-val text-warning">3</span>
+    </div>
+    <div class="filter-mini-stat">
+      <span class="tasks-pip tasks-pip--low"></span>
+      <span class="filter-mini-label">LOW</span>
+      <span class="filter-mini-val text-accent">1</span>
+    </div>
+  </div>
+
+
+  {# ── LIST VIEW ── #}
+  <div class="px-panel tasks-content" id="view-list">
+    <div class="px-panel-title">
+      QUEST LIST
+      <span class="badge badge-warn">2 ACTIVE</span>
+    </div>
+
+    <div class="tasks-list">
+
+      <div class="task-item task-item--done" data-priority="high" data-status="done">
+        <div class="task-chk task-chk--done">
+          <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+            <path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="task-pip task-pip--high"></span>
+        <div class="task-body">
+          <div class="task-name">System orientation briefing</div>
+          <div class="task-meta">1H EST · APR 14</div>
+        </div>
+        <span class="badge badge-ok">DONE</span>
+        <span class="task-time-val">1h</span>
+      </div>
+
+      <div class="task-item task-item--done" data-priority="high" data-status="done">
+        <div class="task-chk task-chk--done">
+          <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+            <path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="task-pip task-pip--high"></span>
+        <div class="task-body">
+          <div class="task-name">Database schema review</div>
+          <div class="task-meta">2H EST · APR 14</div>
+        </div>
+        <span class="badge badge-ok">DONE</span>
+        <span class="task-time-val">2h</span>
+      </div>
+
+      <div class="task-item task-item--inprog" data-priority="med" data-status="inprog">
+        <div class="task-chk"></div>
+        <span class="task-pip task-pip--med"></span>
+        <div class="task-body">
+          <div class="task-name">UI mockup for module 3</div>
+          <div class="task-meta">3H EST · APR 14</div>
+        </div>
+        <span class="badge badge-warn">IN PROG</span>
+        <span class="task-time-val">3h</span>
+      </div>
+
+      <div class="task-item" data-priority="med" data-status="pending">
+        <div class="task-chk"></div>
+        <span class="task-pip task-pip--med"></span>
+        <div class="task-body">
+          <div class="task-name">Write daily report</div>
+          <div class="task-meta">30M EST · APR 14</div>
+        </div>
+        <span class="badge badge-info">PENDING</span>
+        <span class="task-time-val">30m</span>
+      </div>
+
+      <div class="task-item" data-priority="low" data-status="pending">
+        <div class="task-chk"></div>
+        <span class="task-pip task-pip--low"></span>
+        <div class="task-body">
+          <div class="task-name">Review supervisor feedback</div>
+          <div class="task-meta">20M EST · APR 14</div>
+        </div>
+        <span class="badge badge-info">PENDING</span>
+        <span class="task-time-val">20m</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  {# ── KANBAN VIEW ── #}
+  <div class="px-panel tasks-content" id="view-kanban" style="display:none;">
+    <div class="px-panel-title">KANBAN BOARD</div>
+
+    <div class="kanban-board">
+
+      <div class="kanban-col">
+        <div class="kanban-col-title">
+          TO DO
+          <span class="badge badge-info">2</span>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-name">Write daily report</div>
+          <div class="kanban-card-meta">
+            <span class="task-pip task-pip--med"></span> 30m · MED
+          </div>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-name">Review supervisor feedback</div>
+          <div class="kanban-card-meta">
+            <span class="task-pip task-pip--low"></span> 20m · LOW
+          </div>
+        </div>
+      </div>
+
+      <div class="kanban-col kanban-col--inprog">
+        <div class="kanban-col-title" style="color: var(--color-warning);">
+          IN PROGRESS
+          <span class="badge badge-warn">1</span>
+        </div>
+        <div class="kanban-card kanban-card--active">
+          <div class="kanban-card-name">UI mockup for module 3</div>
+          <div class="kanban-card-meta">
+            <span class="task-pip task-pip--med"></span> 3h · MED
+          </div>
+        </div>
+      </div>
+
+      <div class="kanban-col kanban-col--done">
+        <div class="kanban-col-title" style="color: var(--color-success);">
+          DONE
+          <span class="badge badge-ok">2</span>
+        </div>
+        <div class="kanban-card kanban-card--done">
+          <div class="kanban-card-name">System orientation briefing</div>
+          <div class="kanban-card-meta">
+            <span class="task-pip task-pip--high"></span> 1h · HIGH
+          </div>
+        </div>
+        <div class="kanban-card kanban-card--done">
+          <div class="kanban-card-name">Database schema review</div>
+          <div class="kanban-card-meta">
+            <span class="task-pip task-pip--high"></span> 2h · HIGH
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+updateHUD({ hours: 312, day: 39, total: 62, pct: 62, remaining: 188 });
+
+/* ── View toggle ── */
+function setView(v) {
+  document.getElementById('view-list').style.display   = v === 'list'   ? 'flex' : 'none';
+  document.getElementById('view-kanban').style.display = v === 'kanban' ? 'flex' : 'none';
+  document.getElementById('btn-list').classList.toggle('active',   v === 'list');
+  document.getElementById('btn-kanban').classList.toggle('active', v === 'kanban');
+  localStorage.setItem('ojt-task-view', v);
+}
+/* Restore saved view */
+setView(localStorage.getItem('ojt-task-view') || 'list');
+
+/* ── Live search ── */
+document.getElementById('task-search').addEventListener('input', function () {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.task-item').forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+{% endblock %}
